@@ -117,7 +117,63 @@ The system provides four main reports:
 
 Reports support CSV and Excel exports. Printable report pages can also be printed or saved as PDF through the browser.
 
-## 5. Installation and Setup
+## 5. System Screenshots
+
+The following screenshots demonstrate the application's dashboards and main functional modules.
+
+All screenshots are stored in the `docs/screenshots/` directory.
+
+### User Dashboards
+
+**Administrator Dashboard**
+
+![Administrator Dashboard](docs/screenshots/admin1.jpg)
+
+![Administrator Dashboard - Additional View](docs/screenshots/admin1.1.jpg)
+
+**Sales Manager Dashboard**
+
+![Sales Manager Dashboard](docs/screenshots/sales-manager1.jpg)
+
+![Sales Manager Dashboard - Additional View](docs/screenshots/sales-manager1.1.jpg)
+
+**Designer Dashboard**
+
+![Designer Dashboard](docs/screenshots/designer.jpg)
+
+**Craftsman Dashboard**
+
+![Craftsman Dashboard](docs/screenshots/craftsman1.jpg)
+
+![Craftsman Dashboard - Additional View](docs/screenshots/craftsman1.1.jpg)
+
+**Accountant Dashboard**
+
+![Accountant Dashboard](docs/screenshots/accountant1.jpg)
+
+![Accountant Dashboard - Additional View](docs/screenshots/accountant1.1.jpg)
+
+**Client Dashboard**
+
+![Client Dashboard](docs/screenshots/client1.jpg)
+
+![Client Dashboard - Additional View](docs/screenshots/client1.1.jpg)
+
+### Main System Modules
+
+**Inventory Management**
+
+![Inventory Management](docs/screenshots/inventoryManagement.jpg)
+
+**Order Management**
+
+![Order Management](docs/screenshots/order-management.jpg)
+
+**Management Reports**
+
+![Management Reports](docs/screenshots/reports.jpg)
+
+## 6. Installation and Setup
 
 ### Prerequisites
 
@@ -144,14 +200,16 @@ composer install
 
 ### Step 3: Configure Environment Variables
 
-Copy the example environment file:
+Copy the example environment file.
 
 **Windows PowerShell:**
+
 ```powershell
 Copy-Item .env.example .env
 ```
 
 **Linux/macOS:**
+
 ```bash
 cp .env.example .env
 ```
@@ -197,11 +255,39 @@ apex_furniture
 
 ### Step 6: Run Database Migrations
 
+Run the migrations to create the required database tables:
+
 ```bash
 php artisan migrate
 ```
 
-### Step 7: Create the Storage Link
+### Step 7: Seed the Database (Optional)
+
+The project includes a default database seeder that creates one basic test user account.
+
+Run:
+
+```bash
+php artisan db:seed
+```
+
+The default test account is:
+
+| Field | Value |
+|---|---|
+| Name | Test User |
+| Email | test@example.com |
+| Password | password |
+| Role | client |
+
+**Important:**
+- The password is securely hashed before being stored.
+- The account uses the default client role.
+- The seeder does not create a corresponding client profile or sample business records.
+- This account is intended for basic development and testing, not production use.
+- The initial administrator account must be created separately through the initial administrator setup page.
+
+### Step 8: Create the Storage Link
 
 ```bash
 php artisan storage:link
@@ -209,7 +295,7 @@ php artisan storage:link
 
 This allows uploaded design documents to be accessed through Laravel's public storage disk.
 
-### Step 8: Start the Development Server
+### Step 9: Start the Development Server
 
 ```bash
 php artisan serve
@@ -221,7 +307,7 @@ Open the application:
 http://127.0.0.1:8000
 ```
 
-## 6. Initial Administrator Account
+## 7. Initial Administrator Account
 
 On a fresh installation, open:
 
@@ -233,7 +319,7 @@ Enter the administrator details and the setup key configured in `.env`.
 
 The initial administrator setup becomes unavailable once an administrator account exists.
 
-## 7. Testing
+## 8. Testing
 
 Run the automated test suite using:
 
@@ -253,7 +339,7 @@ The project also includes manually tested workflows covering:
 - Client access restrictions.
 - Report generation and exports.
 
-## 8. Important Security Notes
+## 9. Important Security Notes
 
 - Keep `.env` private and never commit it to GitHub.
 - Use a strong, private administrator setup key.
@@ -262,20 +348,21 @@ The project also includes manually tested workflows covering:
 - Set `APP_DEBUG=false` in production.
 - Configure production database credentials separately from local development settings.
 
-## 9. Useful Laravel Commands
+## 10. Useful Laravel Commands
 
 | Command | Purpose |
 |---|---|
 | `php artisan serve` | Starts the local development server. |
 | `php artisan migrate` | Runs outstanding database migrations. |
 | `php artisan migrate:status` | Displays migration status. |
+| `php artisan db:seed` | Runs the database seeder. |
 | `php artisan storage:link` | Creates the public storage link. |
 | `php artisan route:list` | Lists registered application routes. |
 | `php artisan test` | Runs automated tests. |
 | `php artisan config:clear` | Clears cached configuration. |
 | `php artisan cache:clear` | Clears application cache. |
 
-## 10. Repository
+## 11. Repository
 
 **GitHub:** https://github.com/ezbonjoseph293-spec/Apex-Furniture-Management-System
 
@@ -283,5 +370,6 @@ The project also includes manually tested workflows covering:
 
 ---
 
-**Apex Custom Furniture & Commercial Interiors Ltd**  
+**Apex Custom Furniture & Commercial Interiors Ltd**
+
 *Commercial Order & Production Management System*
