@@ -13,13 +13,13 @@ It provides role-based access so employees and clients can access the functions 
 ## 2. Technology Stack
 
 - **Backend:** PHP and Laravel 13
-- **Frontend:** Blade Templates, HTML, CSS and JavaScript
+- **Frontend:** Blade Templates, HTML, CSS, and JavaScript
 - **Database:** MySQL
 - **Database Management:** Laravel Eloquent ORM and Migrations
 - **Authentication:** Laravel Authentication
 - **File Storage:** Laravel Filesystem
 - **AJAX:** JavaScript Fetch API
-- **Reporting:** CSV and Excel exports, browser printing and PDF saving
+- **Reporting:** CSV and Excel exports, browser printing, and PDF saving
 
 ## 3. User Roles
 
@@ -27,12 +27,12 @@ The system supports six user roles:
 
 | Role | Responsibilities |
 |---|---|
-| Administrator | Manages employees, clients, product categories, product lines, materials, production schedules and system operations. |
-| Sales Manager | Creates and manages customer orders, records specifications, tracks order progress and manages delivery stages. |
-| Designer | Accesses assigned orders, uploads design documents and submits revisions for client approval. |
-| Craftsman | Views assigned production schedules, updates production progress and records material consumption. |
-| Accountant | Generates invoices, records payments, manages outstanding balances and issues receipts. |
-| Client | Registers an account, views personal orders, reviews designs, and accesses invoices, payments and receipts. |
+| Administrator | Manages employees, clients, product categories, product lines, materials, production schedules, and system operations. |
+| Sales Manager | Creates and manages customer orders, records specifications, tracks order progress, and manages delivery stages. |
+| Designer | Accesses assigned orders, uploads design documents, and submits revisions for client approval. |
+| Craftsman | Views assigned production schedules, updates production progress, and records material consumption. |
+| Accountant | Generates invoices, records payments, manages outstanding balances, and issues receipts. |
+| Client | Registers an account, views personal orders, reviews designs, and accesses invoices, payments, and receipts. |
 
 ## 4. Main System Modules
 
@@ -107,6 +107,7 @@ The system supports six user roles:
 - Receipt access.
 
 ### Management Reports
+
 The system provides four main reports:
 
 1. Daily Sales Report
@@ -125,17 +126,15 @@ Ensure the following are installed:
 - PHP 8.3 or later, compatible with the installed Laravel version.
 - Composer.
 - MySQL.
-- Node.js and npm, if frontend dependencies need to be installed.
 - A local development environment such as XAMPP.
+- Node.js and npm, if frontend dependencies need to be installed.
 
 ### Step 1: Clone the Repository
 
 ```bash
-git clone YOUR_REPOSITORY_URL
-cd ApexFurniture
+git clone https://github.com/ezbonjoseph293-spec/Apex-Furniture-Management-System.git
+cd Apex-Furniture-Management-System
 ```
-
-Replace `YOUR_REPOSITORY_URL` with the actual repository URL.
 
 ### Step 2: Install PHP Dependencies
 
@@ -147,8 +146,14 @@ composer install
 
 Copy the example environment file:
 
+**Windows PowerShell:**
+```powershell
+Copy-Item .env.example .env
+```
+
+**Linux/macOS:**
 ```bash
-copy .env.example .env
+cp .env.example .env
 ```
 
 Generate the application key:
@@ -178,7 +183,7 @@ Add a private administrator setup key to `.env`:
 APEX_ADMIN_SETUP_KEY=your-long-random-secret
 ```
 
-Ensure `config/services.php` reads this value through the environment configuration.
+Ensure `config/services.php` reads this value through environment configuration.
 
 Never commit the actual `.env` file or administrator setup key to version control.
 
@@ -226,4 +231,57 @@ http://127.0.0.1:8000/initial-admin-setup
 
 Enter the administrator details and the setup key configured in `.env`.
 
-The initial administrator setup becomes unavailable once an administrator account exists
+The initial administrator setup becomes unavailable once an administrator account exists.
+
+## 7. Testing
+
+Run the automated test suite using:
+
+```bash
+php artisan test
+```
+
+The project also includes manually tested workflows covering:
+
+- Authentication and role-based access.
+- Client and employee management.
+- Inventory transactions and material allocation.
+- Commercial order creation and status transitions.
+- Designer assignments and design approval.
+- Craftsman production updates and material consumption.
+- Invoice generation and partial/final payments.
+- Client access restrictions.
+- Report generation and exports.
+
+## 8. Important Security Notes
+
+- Keep `.env` private and never commit it to GitHub.
+- Use a strong, private administrator setup key.
+- Do not expose database credentials or application secrets.
+- Use appropriate file permissions for uploaded documents.
+- Set `APP_DEBUG=false` in production.
+- Configure production database credentials separately from local development settings.
+
+## 9. Useful Laravel Commands
+
+| Command | Purpose |
+|---|---|
+| `php artisan serve` | Starts the local development server. |
+| `php artisan migrate` | Runs outstanding database migrations. |
+| `php artisan migrate:status` | Displays migration status. |
+| `php artisan storage:link` | Creates the public storage link. |
+| `php artisan route:list` | Lists registered application routes. |
+| `php artisan test` | Runs automated tests. |
+| `php artisan config:clear` | Clears cached configuration. |
+| `php artisan cache:clear` | Clears application cache. |
+
+## 10. Repository
+
+**GitHub:** https://github.com/ezbonjoseph293-spec/Apex-Furniture-Management-System
+
+**Branch:** `main`
+
+---
+
+**Apex Custom Furniture & Commercial Interiors Ltd**  
+*Commercial Order & Production Management System*
